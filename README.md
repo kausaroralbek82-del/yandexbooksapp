@@ -1,26 +1,36 @@
-# Digital Books
+# TaskFlow
 
-Flutter оқу жобасы. Бұл қосымша Яндекс компаниясымен байланысы жоқ.
+Flutter to-do app backed by Firebase Authentication and Cloud Firestore.
 
-## Marking scheme coverage
+## Project Structure
 
-- Screen layout: bottom navigation, catalog, search, reader, profile.
-- Colors and typography: clean book-app style with consistent cards, covers, buttons.
-- Authentication: Firebase Auth email/password login and registration.
-- CRUD: add book, read library stream, update progress/bookmark, delete book.
-- Firebase backend: Cloud Firestore stores user library and profile stats.
-- Routing: bottom navigation and detail/reader page routes.
-- State management: `StreamBuilder` loading/error/empty states and real-time updates.
-- QA: empty input, short password, auth/network errors handled with snackbars.
-- Demo: use the same account on two phones; library/progress syncs live.
+```text
+lib/
+  main.dart
+  src/
+    app.dart
+    core/
+      constants/
+      firebase/
+      theme/
+    features/
+      auth/
+        data/
+        presentation/
+      tasks/
+        data/
+        domain/
+        presentation/
+```
 
-## Firebase setup
+## Features
 
-1. Create Firebase project.
-2. Enable Email/Password in Firebase Authentication.
-3. Enable Cloud Firestore.
-4. Put Android `google-services.json` into `android/app/`.
-5. Publish rules from `firestore.rules`.
+- Email/password authentication
+- Google Sign-In
+- User-scoped Firestore task collections
+- Starter tasks for new accounts
+- Add, complete, filter, and delete tasks
+- Backward-compatible task reads for both `done` and `isCompleted` fields
 
 ## Run
 
@@ -28,3 +38,7 @@ Flutter оқу жобасы. Бұл қосымша Яндекс компания
 flutter pub get
 flutter run
 ```
+
+The Android Firebase config is stored in `android/app/google-services.json`.
+Enable Email/Password and Google providers in Firebase Authentication before
+testing sign-in.
